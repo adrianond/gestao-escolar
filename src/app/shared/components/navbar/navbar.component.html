@@ -1,0 +1,27 @@
+<mat-toolbar class="navbar">
+  <a routerLink="/" class="brand">Gestão Escolar</a>
+
+  <span class="spacer"></span>
+
+  <button mat-button [matMenuTriggerFor]="alunosMenu" class="nav-btn">
+    Alunos <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+  <mat-menu #alunosMenu="matMenu">
+    <a mat-menu-item routerLink="/alunos">Listar Alunos</a>
+    <a mat-menu-item routerLink="/alunos/novo">Cadastrar Aluno</a>
+    <a mat-menu-item routerLink="/alunos/consultar">Consultar Aluno</a>
+    <a mat-menu-item routerLink="/alunos/editar">Alterar Aluno</a>
+    <a mat-menu-item routerLink="/alunos/excluir">Excluir Aluno</a>
+    <a mat-menu-item routerLink="/alunos/acesso">Verificar Acesso</a>
+  </mat-menu>
+
+  <button mat-button [matMenuTriggerFor]="matriculasMenu" class="nav-btn">
+    Matrículas <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+  <mat-menu #matriculasMenu="matMenu">
+    <a mat-menu-item routerLink="/matriculas/nova">Cadastrar Matrícula</a>
+    <a mat-menu-item routerLink="/matriculas/consultar">Consultar Matrícula</a>
+    <a mat-menu-item routerLink="/matriculas/editar">Alterar Matrícula</a>
+    <a mat-menu-item routerLink="/matriculas/status">Alterar Status</a>
+  </mat-menu>
+</mat-toolbar>

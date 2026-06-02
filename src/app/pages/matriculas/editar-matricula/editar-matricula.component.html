@@ -1,0 +1,70 @@
+<div class="page-container">
+  <h1 class="page-title">Alterar Matrícula</h1>
+
+  @if (!id) {
+    <mat-card>
+      <mat-card-content>
+        <p class="hint">Informe o ID da matrícula que deseja alterar.</p>
+        <div class="search-row">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>ID da Matrícula</mat-label>
+            <input matInput [(ngModel)]="idBusca" (keyup.enter)="buscarPorId()" placeholder="Digite o ID">
+          </mat-form-field>
+          <button mat-flat-button color="primary" (click)="buscarPorId()" [disabled]="!idBusca.trim()">
+            Buscar
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else if (carregando) {
+    <div class="loading-wrapper"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else {
+    <mat-card>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="salvar()" class="form-grid">
+
+          <mat-form-field appearance="outline" class="full-col">
+            <mat-label>Aluno ID *</mat-label>
+            <input matInput formControlName="alunoId" placeholder="UUID do aluno">
+            <mat-error>Aluno ID é obrigatório</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Curso *</mat-label>
+            <input matInput formControlName="curso">
+            <mat-error>Curso é obrigatório</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Turma *</mat-label>
+            <input matInput formControlName="turma">
+            <mat-error>Turma é obrigatória</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Data de Matrícula *</mat-label>
+            <input matInput [matDatepicker]="pickerMatricula" formControlName="dataMatricula">
+            <mat-datepicker-toggle matIconSuffix [for]="pickerMatricula"></mat-datepicker-toggle>
+            <mat-datepicker #pickerMatricula></mat-datepicker>
+            <mat-error>Data de Matrícula é obrigatória</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Data do Último Pagamento *</mat-label>
+            <input matInput [matDatepicker]="pickerPagamento" formControlName="dataUltimoPagamento">
+            <mat-datepicker-toggle matIconSuffix [for]="pickerPagamento"></mat-datepicker-toggle>
+            <mat-datepicker #pickerPagamento></mat-datepicker>
+            <mat-error>Data do Último Pagamento é obrigatória</mat-error>
+          </mat-form-field>
+
+          <div class="form-actions">
+            <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+            <button mat-flat-button color="primary" type="submit" [disabled]="loading">
+              @if (loading) { Salvando... } @else { Salvar }
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

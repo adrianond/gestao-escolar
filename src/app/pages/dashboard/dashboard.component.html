@@ -1,0 +1,21 @@
+<div class="hero">
+  <div class="hero-content">
+    <mat-icon class="hero-icon">school</mat-icon>
+    <h1>Bem-vindo ao Gestão Escolar</h1>
+    <p>Gerencie alunos e matrículas de forma simples e eficiente</p>
+  </div>
+</div>
+
+<div class="cards-grid">
+  @for (card of cards; track card.rota) {
+    <mat-card class="shortcut-card" [routerLink]="card.rota">
+      <mat-card-content>
+        <div class="card-icon-wrapper">
+          <mat-icon class="card-icon">{{ card.icone }}</mat-icon>
+        </div>
+        <h2 class="card-title">{{ card.titulo }}</h2>
+        <p class="card-desc">{{ card.descricao }}</p>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

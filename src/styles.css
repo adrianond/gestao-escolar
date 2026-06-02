@@ -1,0 +1,38 @@
+:root {
+  --color-primary: #820AD1;
+  --color-primary-dark: #6200A3;
+  --color-primary-light: #A855F7;
+  --color-background: #F5F0FF;
+  --color-surface: #FFFFFF;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.app-content {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .app-content {
+    padding: 1rem;
+  }
+}

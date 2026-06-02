@@ -1,0 +1,38 @@
+<div class="page-container">
+  <h1 class="page-title">Alterar Status da Matrícula</h1>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="form-layout">
+
+        <mat-form-field appearance="outline">
+          <mat-label>ID da Matrícula</mat-label>
+          <input matInput [(ngModel)]="idMatricula" placeholder="Digite o ID">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Novo Status</mat-label>
+          <mat-select [(ngModel)]="statusSelecionado">
+            @for (opcao of opcoesStatus; track opcao) {
+              <mat-option [value]="opcao">{{ opcao }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-flat-button color="primary"
+                  (click)="alterar()"
+                  [disabled]="!idMatricula.trim() || !statusSelecionado || loading">
+            @if (loading) { Alterando... } @else { Alterar Status }
+          </button>
+        </div>
+
+        @if (sucesso) {
+          <div class="sucesso-msg">
+            Status alterado para <strong>{{ statusSelecionado }}</strong> com sucesso.
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

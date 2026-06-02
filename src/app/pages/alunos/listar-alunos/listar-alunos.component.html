@@ -1,0 +1,61 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Alunos</h1>
+    <button mat-flat-button color="primary" routerLink="/alunos/novo">
+      <mat-icon>add</mat-icon> Novo Aluno
+    </button>
+  </div>
+
+  @if (loading) {
+    <div class="loading-wrapper"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else {
+    <mat-card>
+      <mat-card-content>
+        <table mat-table [dataSource]="alunos" class="full-width">
+          <ng-container matColumnDef="nome">
+            <th mat-header-cell *matHeaderCellDef>Nome</th>
+            <td mat-cell *matCellDef="let a">{{ a.nome }}</td>
+          </ng-container>
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let a">{{ a.email }}</td>
+          </ng-container>
+          <ng-container matColumnDef="cpf">
+            <th mat-header-cell *matHeaderCellDef>CPF</th>
+            <td mat-cell *matCellDef="let a">{{ a.cpf }}</td>
+          </ng-container>
+          <ng-container matColumnDef="dataNascimento">
+            <th mat-header-cell *matHeaderCellDef>Nascimento</th>
+            <td mat-cell *matCellDef="let a">{{ a.dataNascimento | date:'dd/MM/yyyy' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let a">
+              <span class="badge" [class.ativo]="a.status === 'ATIVO'" [class.inativo]="a.status !== 'ATIVO'">
+                {{ a.status }}
+              </span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="acoes">
+            <th mat-header-cell *matHeaderCellDef>Ações</th>
+            <td mat-cell *matCellDef="let a">
+              <button mat-icon-button color="primary" (click)="editar(a)" title="Editar">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="confirmarExclusao(a)" title="Excluir">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+          <tr mat-row *matRowDef="let row; columns: colunas;"></tr>
+        </table>
+
+        @if (!loading && alunos.length === 0) {
+          <p class="empty-msg">Nenhum aluno encontrado.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

@@ -1,0 +1,34 @@
+.page-container { max-width: 700px; margin: 0 auto; }
+
+.page-title { color: var(--color-primary); margin-bottom: 1.5rem; font-size: 1.75rem; }
+
+.search-card { margin-bottom: 1.5rem; }
+
+.search-row { display: flex; gap: 1rem; align-items: flex-start; }
+
+.search-field { flex: 1; }
+
+.loading-wrapper { display: flex; justify-content: center; padding: 2rem; }
+
+.matricula-info { margin-top: 0.5rem; }
+
+.info-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.label { font-weight: 600; color: var(--color-text-secondary); min-width: 140px; }
+
+.badge {
+  padding: 0.2rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge.ativa  { background-color: #D1FAE5; color: #065F46; }
+.badge.cancelada { background-color: #FEE2E2; color: #991B1B; }
+.badge.trancada  { background-color: #FEF3C7; color: #92400E; }
+
+.card-actions { display: flex; gap: 1rem; padding: 1rem; }

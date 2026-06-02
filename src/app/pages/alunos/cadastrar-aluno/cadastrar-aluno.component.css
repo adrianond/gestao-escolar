@@ -1,0 +1,23 @@
+.page-container { max-width: 700px; margin: 0 auto; }
+
+.page-title { color: var(--color-primary); margin-bottom: 1.5rem; font-size: 1.75rem; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1.5rem;
+}
+
+mat-form-field { width: 100%; }
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+}

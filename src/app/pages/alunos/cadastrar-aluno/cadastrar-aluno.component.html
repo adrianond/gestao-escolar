@@ -1,0 +1,50 @@
+<div class="page-container">
+  <h1 class="page-title">Cadastrar Aluno</h1>
+
+  <mat-card>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="salvar()" class="form-grid">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nome *</mat-label>
+          <input matInput formControlName="nome">
+          <mat-error>Nome é obrigatório</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email *</mat-label>
+          <input matInput formControlName="email" type="email">
+          <mat-error>
+            @if (form.get('email')?.hasError('required')) { Email é obrigatório }
+            @else { Email inválido }
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>CPF *</mat-label>
+          <input matInput formControlName="cpf" placeholder="000.000.000-00"
+                 (input)="formatarCpf($event)" maxlength="14">
+          <mat-error>
+            @if (form.get('cpf')?.hasError('required')) { CPF é obrigatório }
+            @else { CPF inválido (formato: 000.000.000-00) }
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Data de Nascimento *</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dataNascimento">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error>Data de Nascimento é obrigatória</mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="loading">
+            @if (loading) { Salvando... } @else { Salvar }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

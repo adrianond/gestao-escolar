@@ -1,0 +1,52 @@
+<div class="page-container">
+  <h1 class="page-title">Consultar Matrícula</h1>
+
+  <mat-card class="search-card">
+    <mat-card-content>
+      <div class="search-row">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>ID da Matrícula</mat-label>
+          <input matInput [(ngModel)]="idBusca" (keyup.enter)="buscar()" placeholder="Digite o ID">
+        </mat-form-field>
+        <button mat-flat-button color="primary" (click)="buscar()" [disabled]="!idBusca.trim() || loading">
+          <mat-icon>search</mat-icon> Buscar
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (loading) {
+    <div class="loading-wrapper"><mat-spinner diameter="48"></mat-spinner></div>
+  }
+
+  @if (matricula) {
+    <mat-card class="result-card">
+      <mat-card-header>
+        <mat-card-title>Matrícula #{{ matricula.id }}</mat-card-title>
+        <mat-card-subtitle>
+          <span class="badge"
+            [class.ativa]="matricula.statusMatricula === 'ATIVA'"
+            [class.cancelada]="matricula.statusMatricula === 'CANCELADA'"
+            [class.trancada]="matricula.statusMatricula === 'TRANCADA'">
+            {{ matricula.statusMatricula }}
+          </span>
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content class="matricula-info">
+        <div class="info-row"><span class="label">Aluno ID</span><span>{{ matricula.alunoId }}</span></div>
+        <div class="info-row"><span class="label">Curso</span><span>{{ matricula.curso }}</span></div>
+        <div class="info-row"><span class="label">Turma</span><span>{{ matricula.turma }}</span></div>
+        <div class="info-row"><span class="label">Data Matrícula</span><span>{{ matricula.dataMatricula | date:'dd/MM/yyyy' }}</span></div>
+        <div class="info-row"><span class="label">Último Pagamento</span><span>{{ matricula.dataUltimoPagamento | date:'dd/MM/yyyy' }}</span></div>
+      </mat-card-content>
+      <mat-card-actions class="card-actions">
+        <button mat-flat-button color="primary" (click)="editar()">
+          <mat-icon>edit</mat-icon> Editar
+        </button>
+        <button mat-stroked-button color="primary" (click)="alterarStatus()">
+          <mat-icon>swap_horiz</mat-icon> Alterar Status
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>

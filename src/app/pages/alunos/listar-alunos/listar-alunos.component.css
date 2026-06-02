@@ -1,0 +1,25 @@
+.page-container { max-width: 1000px; margin: 0 auto; }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 { color: var(--color-primary); margin: 0; font-size: 1.75rem; }
+
+.loading-wrapper { display: flex; justify-content: center; padding: 3rem; }
+
+.full-width { width: 100%; }
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge.ativo { background-color: #D1FAE5; color: #065F46; }
+.badge.inativo { background-color: #F3F4F6; color: #6B7280; }
+
+.empty-msg { text-align: center; color: var(--color-text-secondary); padding: 2rem; }

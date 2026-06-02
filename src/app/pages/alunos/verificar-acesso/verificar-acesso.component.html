@@ -1,0 +1,61 @@
+<div class="page-container">
+  <h1 class="page-title">Verificar Acesso</h1>
+
+  <mat-card class="search-card">
+    <mat-card-content>
+      <div class="search-row">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>CPF do Aluno</mat-label>
+          <input matInput [ngModel]="cpf" (input)="formatarCpf($event)"
+                 (keyup.enter)="verificar()" placeholder="000.000.000-00" maxlength="14">
+          <mat-icon matPrefix>badge</mat-icon>
+        </mat-form-field>
+        <button mat-flat-button color="primary" (click)="verificar()"
+                [disabled]="!cpf.trim() || loading">
+          <mat-icon>verified_user</mat-icon> Verificar
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (loading) {
+    <div class="loading-wrapper"><mat-spinner diameter="48"></mat-spinner></div>
+  }
+
+  @if (resultado) {
+    @if (resultado.acesso) {
+      <mat-card class="resultado-card liberado">
+        <mat-card-content>
+          <div class="resultado-header">
+            <mat-icon class="resultado-icon">check_circle</mat-icon>
+            <span class="resultado-label">ACESSO LIBERADO</span>
+          </div>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">Aluno</span>
+              <span>{{ resultado.aluno }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Curso</span>
+              <span>{{ resultado.curso }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Turma</span>
+              <span>{{ resultado.turma }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    } @else {
+      <mat-card class="resultado-card bloqueado">
+        <mat-card-content>
+          <div class="resultado-header">
+            <mat-icon class="resultado-icon">cancel</mat-icon>
+            <span class="resultado-label">ACESSO BLOQUEADO</span>
+          </div>
+          <p class="motivo">{{ resultado.motivo }}</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  }
+</div>

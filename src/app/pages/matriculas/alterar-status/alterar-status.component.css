@@ -1,0 +1,22 @@
+.page-container { max-width: 500px; margin: 0 auto; }
+
+.page-title { color: var(--color-primary); margin-bottom: 1.5rem; font-size: 1.75rem; }
+
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+mat-form-field { width: 100%; }
+
+.form-actions { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
+
+.sucesso-msg {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: #D1FAE5;
+  color: #065F46;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}

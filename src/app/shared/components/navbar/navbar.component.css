@@ -1,0 +1,37 @@
+.navbar {
+  background-color: #820AD1;
+  color: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(130, 10, 209, 0.3);
+}
+
+.brand {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand:hover {
+  opacity: 0.9;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.nav-btn {
+  color: #FFFFFF !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-btn mat-icon {
+  vertical-align: middle;
+  font-size: 1.1rem;
+  height: 1.1rem;
+  width: 1.1rem;
+}
